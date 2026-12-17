@@ -1,0 +1,39 @@
+name: vrlizate_cinema
+description: VR cinema auditorium, low-glare optical comfort theme, 360/180 spherical
+  video pose engine, curated catalog, and LAN UDP Watch Party sync for VRlizate SDK.
+version: 1.0.0
+homepage: https://github.com/Open-Neom/vrlizate_cinema
+repository: https://github.com/Open-Neom/vrlizate_cinema
+issue_tracker: https://github.com/Open-Neom/vrlizate_cinema/issues
+topics:
+  - vr
+  - cinema
+  - video-360
+  - watch-party
+  - flutter
+
+platforms:
+  android:
+  ios:
+  macos:
+  windows:
+  linux:
+
+environment:
+  sdk: ^3.10.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_scene: ^0.24.3
+  shared_preferences: ^2.3.0
+  vector_math: ^2.1.4
+  vrlizate_scene: ^1.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
