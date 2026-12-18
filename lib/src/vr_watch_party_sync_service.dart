@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
+import 'package:vrlizate_commons/vrlizate_commons.dart';
 
 /// Role of this device inside a LAN Watch Party session.
 enum VrWatchPartyRole { idle, host, guest }
@@ -210,7 +211,7 @@ class InMemoryVrWatchPartyTransport implements VrWatchPartyTransport {
 
 /// Coordinates **LAN Watch Parties** across smartphones on the same Wi-Fi
 /// (combining `2D` visor users and `1D` handheld friends in the same room).
-class VrWatchPartySyncService extends ChangeNotifier {
+class VrWatchPartySyncService extends ChangeNotifier with VrSintReactiveMixin {
   VrWatchPartySyncService({
     VrWatchPartyTransport? transport,
     this.broadcastInterval = const Duration(seconds: 2),
