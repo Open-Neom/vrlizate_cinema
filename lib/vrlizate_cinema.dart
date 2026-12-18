@@ -7,3 +7,4 @@ export 'src/vr_cinema_environment.dart';
 export 'src/vr_watch_party_sync_service.dart';
 export 'src/vr_youtube_360_catalog.dart';
 export 'src/vr_youtube_360_controller.dart';
+export 'src/vr_youtube_account_service.dart';
