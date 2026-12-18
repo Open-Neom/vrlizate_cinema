@@ -21,6 +21,18 @@ class VrCinemaEnvironment {
 
   final Scene scene;
   final Geometry _unitBox = CuboidGeometry(vm.Vector3.all(1));
+  final Geometry _plushUnit = VrSculptedGeometry.beveledBox(
+    vm.Vector3.all(1),
+    cornerRadius: 0.22,
+    bevelZ: 0.18,
+    cornerSegments: 4,
+  );
+  final Geometry _frameUnit = VrSculptedGeometry.beveledBox(
+    vm.Vector3.all(1),
+    cornerRadius: 0.14,
+    bevelZ: 0.12,
+    cornerSegments: 3,
+  );
 
   late final PhysicallyBasedMaterial floorMaterial;
   late final PhysicallyBasedMaterial tierMaterial;
@@ -58,10 +70,11 @@ class VrCinemaEnvironment {
   void _batch(
     String name,
     PhysicallyBasedMaterial material,
-    Iterable<vm.Matrix4> transforms,
-  ) {
+    Iterable<vm.Matrix4> transforms, {
+    Geometry? geometry,
+  }) {
     final mesh = InstancedMesh(
-      geometry: _unitBox,
+      geometry: geometry ?? _unitBox,
       material: material,
       cullInstances: true,
     );
@@ -80,7 +93,9 @@ class VrCinemaEnvironment {
   void _build() {
     floorMaterial = _material(.035, .045, .067);
     tierMaterial = _material(.035, .045, .067);
-    seatMaterial = _material(.2, .045, .08, roughness: .96);
+    seatMaterial = _material(.22, .045, .085, roughness: .88)
+      ..sheenColor = vm.Vector4(.55, .14, .22, 1.0)
+      ..sheenRoughness = .60;
     acousticMaterial = _material(.055, .068, .09, roughness: .98);
     final shell = _material(.021, .025, .035);
     final trim = _material(.065, .045, .034, roughness: .65);
@@ -174,8 +189,8 @@ class VrCinemaEnvironment {
     // A rear landing closes the raked seating platform at the back wall.
     tiers.add(_box(0, .55, 8.95, 14.4, 1.1, 1.2));
     _batch('raked_floor', tierMaterial, tiers);
-    _batch('seat_velvet', seatMaterial, upholstery);
-    _batch('seat_frames', seatFrame, chairFrames);
+    _batch('seat_velvet', seatMaterial, upholstery, geometry: _plushUnit);
+    _batch('seat_frames', seatFrame, chairFrames, geometry: _frameUnit);
 
     // Broad acoustic absorbers, separated by timber reveals. Panels and
     // rails are instanced rather than dozens of independent drawables.
