@@ -1,3 +1,7 @@
+## Unreleased (flutter_scene 0.25.1) - 2026-12-22
+
+- Upgrade to `flutter_scene ^0.25.1` and wire `@RecordUse()`-compatible `VrPbrDefinitions` in `VrCinemaEnvironment`.
+
 ## 1.0.0
 
 - Extracted stereoscopic VR cinema, 360°/180° spherical video pose engine, and LAN Watch Party synchronization into the public VRlizate SDK:
