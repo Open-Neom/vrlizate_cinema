@@ -93,9 +93,14 @@ class VrCinemaEnvironment {
   void _build() {
     floorMaterial = _material(.035, .045, .067);
     tierMaterial = _material(.035, .045, .067);
-    seatMaterial = _material(.22, .045, .085, roughness: .88)
-      ..sheenColor = vm.Vector4(.55, .14, .22, 1.0)
-      ..sheenRoughness = .60;
+    seatMaterial =
+        PhysicallyBasedMaterial(definition: VrPbrDefinitions.sheen)
+          ..baseColorFactor = vm.Vector4(.22, .045, .085, 1)
+          ..roughnessFactor = .88
+          ..metallicFactor = 0
+          ..vertexColorWeight = 0
+          ..sheenColor = vm.Vector4(.55, .14, .22, 1.0)
+          ..sheenRoughness = .60;
     acousticMaterial = _material(.055, .068, .09, roughness: .98);
     final shell = _material(.021, .025, .035);
     final trim = _material(.065, .045, .034, roughness: .65);
